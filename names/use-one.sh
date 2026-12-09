@@ -1,1 +1,1 @@
-greet one
+welcome one

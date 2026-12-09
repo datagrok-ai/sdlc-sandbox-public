@@ -1,1 +1,1 @@
-greet() { echo "hello, $1"; }
+welcome() { echo "hello, $1"; }
