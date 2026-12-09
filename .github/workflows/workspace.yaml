@@ -1,0 +1,15 @@
+name: Workspace
+# Same shape as public's Workspace: same job name, runs on every PR and in the merge queue.
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build, type-check, lint (affected)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh names/check.sh
