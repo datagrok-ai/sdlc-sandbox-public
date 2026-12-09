@@ -1,0 +1,8 @@
+name: review prt probe (independent reviewer, temporary)
+on: pull_request_target
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "event=$GITHUB_EVENT_NAME"
