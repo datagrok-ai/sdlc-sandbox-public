@@ -1,0 +1,29 @@
+name: Merge queue
+on:
+  pull_request_target:
+    types: [auto_merge_enabled]
+  push:
+    branches: [master]
+  workflow_dispatch:
+concurrency:
+  group: merge-queue
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+  statuses: read
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TIMEOUT: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - run: .github/merge-queue.sh

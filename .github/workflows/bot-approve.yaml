@@ -1,0 +1,33 @@
+name: Bot approve
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        required: true
+      push:
+        description: push a commit to the PR branch before approving
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ inputs.pr }}
+    steps:
+      - if: inputs.push
+        uses: actions/checkout@v4
+      - if: inputs.push
+        run: |
+          gh pr checkout "$PR"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          date -u +%s > bot.txt
+          git add bot.txt
+          git commit -qm "Bot commit"
+          git push
+      - run: gh pr review "$PR" --approve --body "Approved by the workflow token"

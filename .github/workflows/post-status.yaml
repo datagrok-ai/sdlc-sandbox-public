@@ -1,0 +1,17 @@
+name: Post status
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        required: true
+      context:
+        required: true
+permissions:
+  statuses: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh api -X POST "repos/${{ github.repository }}/statuses/${{ inputs.sha }}" -f state=success -f context="${{ inputs.context }}" -f description="posted with the workflow token"

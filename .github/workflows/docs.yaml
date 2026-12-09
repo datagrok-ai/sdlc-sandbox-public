@@ -1,0 +1,11 @@
+name: Docs
+on:
+  pull_request:
+    paths: ['docs/**']
+permissions:
+  contents: read
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
