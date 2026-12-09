@@ -1,1 +1,1 @@
-greet main
+welcome main
