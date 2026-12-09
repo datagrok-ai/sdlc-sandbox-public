@@ -10,4 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Changed files in the merge group
+        if: github.event_name == 'merge_group'
+        run: git diff --name-only "${{ github.event.merge_group.base_sha }}" HEAD
       - run: ./test.sh
+  # Never runs: a job skipped by `if` must still satisfy a required check.
+  gated:
+    if: github.event_name == 'never'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo unreachable
