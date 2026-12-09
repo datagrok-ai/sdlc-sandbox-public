@@ -1,0 +1,11 @@
+name: workflow_run probe
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "event=${{ github.event.workflow_run.event }} head_sha=${{ github.event.workflow_run.head_sha }} sha=$GITHUB_SHA"
