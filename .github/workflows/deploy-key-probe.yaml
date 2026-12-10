@@ -1,0 +1,24 @@
+name: Deploy key probe
+# Temporary: the public js-api.yml / misc.yaml push path - environment master-push only on master, checkout with ssh-key.
+on:
+  workflow_dispatch:
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref == 'refs/heads/master' && 'master-push' || '' }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          token: ${{ github.token }}
+          ssh-key: ${{ secrets.PUBLIC_DEPLOY_KEY }}
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git remote -v
+          date -u > deploy-key-probe.txt
+          git add deploy-key-probe.txt
+          git commit -m "Deploy key probe: direct push with the deploy key"
+          git pull
+          git push
